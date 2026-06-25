@@ -1,0 +1,15 @@
+[
+    {
+        "id": 1,
+        "accountName": "Gmail - SMI",
+        "smtpServer": "smtp.gmail.com",
+        "port": 465,
+        "useSSL": 1,
+        "timeout": 30,
+        "loginName": "smi.isel.1516@gmail.com",
+        "password": "kxhj vkho briu ccnj ",
+        "email": "smi.isel.1516@gmail.com",
+        "displayName": "Sistemas Multim\u00e9dia para a Internet",
+        "active": 0
+    }
+]

@@ -1,0 +1,337 @@
+/* assets/css/style.css */
+
+/* 1. Definições de Variáveis (Premium SaaS Light Theme) */
+:root {
+    --bg-primary: #f8fafc;        /* Slate 50 (Muito limpo e claro) */
+    --bg-secondary: #ffffff;      /* Branco puro para cartões e painéis */
+    --bg-tertiary: #f1f5f9;       /* Slate 100 para caixas e fundos de input */
+    --accent-indigo: #4f46e5;     /* Indigo 600 */
+    --accent-indigo-hover: #3730a3; /* Indigo 800 */
+    --accent-emerald: #10b981;
+    --text-slate-900: #0f172a;    /* Cinza escuro para cabeçalhos */
+    --text-slate-700: #334155;    /* Cinza de texto de leitura */
+    --text-slate-500: #64748b;    /* Cinza suave para descrições */
+    --border-slate-200: #e2e8f0;  /* Borda suave clara */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. Reset & Estrutura Geral */
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-slate-700);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.main-wrapper {
+    flex: 1 0 auto;
+}
+
+/* 3. Tipografia Premium */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-slate-900);
+}
+
+/* Override dinâmico para classes text-white no corpo do documento para não ficarem invisíveis */
+main .text-white, 
+.card .text-white,
+.modal .text-white,
+h3.text-white,
+h5.text-white,
+h2.text-white,
+h6.text-white,
+.card-title.text-white,
+.nav-tabs .nav-link.active,
+label.text-slate-300 {
+    color: var(--text-slate-900) !important;
+}
+
+/* Override dinâmico para classes de cores escuras em textos */
+.text-slate-300 {
+    color: var(--text-slate-700) !important;
+}
+.text-slate-400 {
+    color: var(--text-slate-500) !important;
+}
+.text-slate-500 {
+    color: #64748b !important;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 4. Navbar Premium (Light Glassmorphism) */
+.navbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-slate-200) !important;
+}
+
+.navbar-brand {
+    color: var(--text-slate-900) !important;
+    font-weight: 700;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-slate-500) !important;
+    transition: var(--transition-smooth);
+    padding: 8px 12px !important;
+    border-radius: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent-indigo) !important;
+    background: rgba(79, 70, 229, 0.05);
+}
+
+/* Correções específicas para botões contornados na barra de navegação superior */
+.navbar .btn-outline-slate,
+.navbar .text-white.btn-outline-slate,
+.navbar button.text-white,
+.navbar a.text-white {
+    color: var(--text-slate-700) !important;
+    border-color: var(--border-slate-200) !important;
+    background: transparent !important;
+}
+
+.navbar .btn-outline-slate:hover,
+.navbar .text-white.btn-outline-slate:hover,
+.navbar button.text-white:hover,
+.navbar a.text-white:hover {
+    color: var(--accent-indigo) !important;
+    border-color: var(--accent-indigo) !important;
+    background-color: rgba(79, 70, 229, 0.05) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--border-slate-200) !important;
+    background-color: var(--bg-tertiary) !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1) !important; /* Torna o ícone do menu sanduíche escuro e visível */
+}
+
+/* 5. Custom Buttons */
+.btn-indigo {
+    background: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-indigo-hover) 100%);
+    border: none;
+    color: white !important;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+.btn-indigo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+    background: linear-gradient(135deg, var(--accent-indigo-hover) 0%, #312e81 100%);
+    color: white !important;
+}
+
+.btn-outline-slate {
+    background: transparent;
+    border: 1px solid var(--border-slate-200);
+    color: var(--text-slate-700);
+    transition: var(--transition-smooth);
+}
+
+.btn-outline-slate:hover {
+    background: var(--bg-tertiary);
+    border-color: #cbd5e1;
+    color: var(--text-slate-900);
+}
+
+/* 6. Premium Cards */
+.card-custom, .card {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border-slate-200) !important;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.hover-up:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    border-color: rgba(79, 70, 229, 0.2);
+}
+
+/* Imagens das fotos */
+.gallery-item img {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+/* 7. Forms Customization */
+.form-control, .form-select, .form-control:focus, .form-select:focus {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: var(--text-slate-900) !important;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-indigo) !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.input-group-text {
+    background-color: var(--bg-tertiary) !important;
+    border-color: #cbd5e1 !important;
+    color: var(--text-slate-500) !important;
+}
+
+/* 8. Table Styling (Override Dinâmico para table-dark) */
+.table, .table-dark {
+    --bs-table-color: var(--text-slate-700) !important;
+    --bs-table-bg: transparent !important;
+    --bs-table-hover-bg: rgba(79, 70, 229, 0.03) !important;
+    --bs-table-border-color: var(--border-slate-200) !important;
+}
+
+.table th, .table td {
+    color: var(--text-slate-700) !important;
+}
+
+.table thead th {
+    color: var(--text-slate-900) !important;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-slate-200) !important;
+}
+
+.border-slate-850, .border-slate-800 {
+    border-color: var(--border-slate-200) !important;
+}
+
+/* 9. Accordion Override */
+.accordion-dark {
+    border: 1px solid var(--border-slate-200) !important;
+}
+
+.accordion-dark .accordion-item {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-slate-900) !important;
+}
+
+.accordion-dark .accordion-button {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-slate-900) !important;
+}
+
+.accordion-dark .accordion-button:not(.collapsed) {
+    background-color: rgba(79, 70, 229, 0.08) !important;
+    color: var(--accent-indigo) !important;
+}
+
+/* Custom switch colors */
+.form-check-input:checked {
+    background-color: var(--accent-indigo) !important;
+    border-color: var(--accent-indigo) !important;
+}
+
+.form-check-input {
+    border-color: #cbd5e1 !important;
+    background-color: #ffffff;
+}
+
+/* 10. Fundos especiais */
+.bg-slate-950, .bg-slate-900, .bg-black {
+    background-color: var(--bg-secondary) !important;
+}
+
+.bg-slate-900.p-3.list-group {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Badges e tags */
+.badge.bg-slate-800 {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-slate-700) !important;
+    border: 1px solid var(--border-slate-200);
+}
+
+.badge.bg-indigo-950 {
+    background-color: rgba(79, 70, 229, 0.08) !important;
+    color: var(--accent-indigo) !important;
+    border: 1px solid rgba(79, 70, 229, 0.15) !important;
+}
+
+.badge.bg-success-subtle {
+    background-color: #ecfdf5 !important;
+    color: #047857 !important;
+    border-color: #a7f3d0 !important;
+}
+
+.badge.bg-danger-subtle {
+    background-color: #fef2f2 !important;
+    color: #b91c1c !important;
+    border-color: #fecaca !important;
+}
+
+/* 11. Layout Utilities */
+.max-h-600 {
+    max-height: 600px;
+    object-fit: contain;
+}
+
+.max-h-150 {
+    max-height: 150px;
+}
+
+.fs-7 {
+    font-size: 0.85rem;
+}
+
+.fs-8 {
+    font-size: 0.78rem;
+}
+
+.fs-9 {
+    font-size: 0.7rem;
+}
+
+/* Custom Scrollbar */
+.overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Rodapé */
+footer {
+    background-color: #ffffff !important;
+    border-top: 1px solid var(--border-slate-200) !important;
+}
+footer .text-slate-500 {
+    color: var(--text-slate-500) !important;
+}

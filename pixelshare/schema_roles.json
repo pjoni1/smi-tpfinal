@@ -1,0 +1,18 @@
+[
+    {
+        "Field": "idRole",
+        "Type": "int(11)",
+        "Null": "NO",
+        "Key": "PRI",
+        "Default": null,
+        "Extra": ""
+    },
+    {
+        "Field": "friendlyName",
+        "Type": "varchar(64)",
+        "Null": "NO",
+        "Key": "",
+        "Default": null,
+        "Extra": ""
+    }
+]
